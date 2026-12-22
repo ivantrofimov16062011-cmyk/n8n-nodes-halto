@@ -18,7 +18,7 @@ function fakeHalto(script: Json[]) {
 }
 const noSleep = async () => {};
 
-describe("Halto Check node logic", () => {
+describe("Check logic", () => {
   it("builds the /v1/check body and drops empty content sources", () => {
     expect(checkBody({ ...input, contentSources: [...input.contentSources, { type: "email", origin: "", content: "  " }] })).toEqual({
       tool: "gmail",
@@ -135,7 +135,7 @@ describe("Halto URL in the credential", () => {
 });
 
 describe("data guard in n8n", () => {
-  it("Halto Protect asks Halto to clean the text and hide personal data", () => {
+  it("Protect asks Halto to clean the text and hide personal data", () => {
     expect(protectBody({ content: "Hi, I'm Maria, maria@gmail.com", type: "email", origin: " maria@gmail.com ", sessionId: "n8n-1" })).toEqual({
       content: "Hi, I'm Maria, maria@gmail.com",
       protect: true,
@@ -146,7 +146,7 @@ describe("data guard in n8n", () => {
     expect(protectBody({ content: "x", origin: " ", sessionId: "" })).toEqual({ content: "x", protect: true });
   });
 
-  it("an AI Agent calling Halto Check as a tool never gets the real values or Halto Fix texts back", () => {
+  it("an AI Agent calling Check as a tool never gets the real values or Halto Fix texts back", () => {
     const result: Json = {
       decision: "allow",
       reason: "Allowed by rule",

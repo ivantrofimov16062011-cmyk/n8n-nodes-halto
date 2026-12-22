@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-halto",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Halto for n8n: keep customer data away from your AI agent and check every risky action before it runs \u2014 Allowed, Needs approval or Blocked.",
   "keywords": [
     "n8n-community-node-package",
@@ -40,7 +40,6 @@
     ],
     "nodes": [
       "dist/nodes/Halto/Halto.node.js",
-      "dist/nodes/HaltoProtect/HaltoProtect.node.js",
       "dist/nodes/HaltoTrigger/HaltoTrigger.node.js"
     ]
   },

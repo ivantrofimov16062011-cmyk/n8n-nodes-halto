@@ -112,7 +112,7 @@ export interface ProtectInput {
   sessionId?: string;
 }
 
-/** /v1/clean body for Halto Protect: clean what the AI will read and hide personal and confidential values. */
+/** /v1/clean body for Protect: clean what the AI will read and hide personal and confidential values. */
 export function protectBody(input: ProtectInput): Record<string, unknown> {
   return {
     content: input.content,
@@ -135,7 +135,7 @@ export function outputFor(decisionOutput: number, toolMode: boolean): number {
 }
 
 /**
- * What an AI Agent gets back when it calls Halto Check as a tool: the decision and why. Never `final_params` (the real
+ * What an AI Agent gets back when it calls Check as a tool: the decision and why. Never `final_params` (the real
  * values behind placeholders, meant for the tool only) or Halto Fix's texts: they would reach the AI's model.
  */
 export function resultForModel(result: Json): Json {

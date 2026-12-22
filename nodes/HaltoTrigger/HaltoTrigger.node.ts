@@ -1,4 +1,5 @@
 import {
+  NodeApiError,
   NodeConnectionTypes,
   NodeOperationError,
   type IDataObject,
@@ -8,6 +9,7 @@ import {
   type INodeTypeDescription,
   type IWebhookFunctions,
   type IWebhookResponseData,
+  type JsonObject,
 } from "n8n-workflow";
 import { checkBaseUrl } from "../Halto/logic";
 import { isFreshDelivery, recentDeliveries, verifySignature } from "./signature";
@@ -60,7 +62,15 @@ export class HaltoTrigger implements INodeType {
       },
       async delete(this: IHookFunctions): Promise<boolean> {
         const data = this.getWorkflowStaticData("node");
-        if (data.hookId) await call(this, "DELETE", `/v1/hooks/${data.hookId}`).catch(() => undefined);
+        if (data.hookId) {
+          try {
+            await call(this, "DELETE", `/v1/hooks/${data.hookId}`);
+          } catch (err) {
+            // Already gone in Halto: nothing left to remove. Anything else is reported and the hook's id kept, so it can be
+            // removed on the next try instead of going on sending to a dead address.
+            if (!(err instanceof NodeApiError && err.httpCode === "404")) throw new NodeApiError(this.getNode(), err as JsonObject);
+          }
+        }
         delete data.hookId;
         delete data.secret;
         return true;
@@ -96,5 +106,9 @@ async function call(ctx: IHookFunctions, method: IHttpRequestMethods, path: stri
   const credentials = await ctx.getCredentials("haltoApi");
   const base = checkBaseUrl(credentials.baseUrl);
   if ("error" in base) throw new NodeOperationError(ctx.getNode(), base.error);
-  return ctx.helpers.httpRequestWithAuthentication.call(ctx, "haltoApi", { method, url: `${base.url}${path}`, body, json: true });
+  try {
+    return await ctx.helpers.httpRequestWithAuthentication.call(ctx, "haltoApi", { method, url: `${base.url}${path}`, body, json: true });
+  } catch (err) {
+    throw new NodeApiError(ctx.getNode(), err as JsonObject);
+  }
 }

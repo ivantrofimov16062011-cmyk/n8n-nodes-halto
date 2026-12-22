@@ -14,12 +14,15 @@
     ]
   },
   "alias": [
-    "guardrails",
+    "PII",
     "approval",
+    "guardrails",
+    "human in the loop",
     "permission",
     "policy",
+    "privacy",
     "prompt injection",
-    "human in the loop"
+    "redact"
   ],
   "resources": {
     "primaryDocumentation": [
