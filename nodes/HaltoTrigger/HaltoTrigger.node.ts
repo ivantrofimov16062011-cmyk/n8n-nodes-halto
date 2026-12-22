@@ -33,6 +33,7 @@ export class HaltoTrigger implements INodeType {
         name: "statuses",
         type: "multiOptions",
         default: ["approved", "rejected", "expired"],
+        required: true,
         options: [
           { name: "Approved", value: "approved" },
           { name: "Expired", value: "expired" },

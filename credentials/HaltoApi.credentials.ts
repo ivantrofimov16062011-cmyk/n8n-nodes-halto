@@ -5,7 +5,7 @@ export class HaltoApi implements ICredentialType {
   name = "haltoApi";
   displayName = "Halto API";
   icon: Icon = { light: "file:../icons/halto.svg", dark: "file:../icons/halto.dark.svg" };
-  documentationUrl = "https://www.halto.tech/app/integrations";
+  documentationUrl = "https://github.com/ivantrofimov16062011-cmyk/n8n-nodes-halto#connect";
   properties: INodeProperties[] = [
     {
       displayName: "Halto URL",
@@ -30,8 +30,15 @@ export class HaltoApi implements ICredentialType {
     properties: { headers: { Authorization: "=Bearer {{$credentials.apiKey}}" } },
   };
 
-  // GET /v1/ping checks only the key and marks the agent as connected in Halto.
+  // GET /v1/ping checks only the key and marks the agent as connected in Halto. A URL the nodes refuse (plain http://
+  // to anything but this computer) goes to an address that never resolves, so the test fails without the key being sent
+  // in the clear (ninth check: the test sent it wherever the URL pointed).
   test: ICredentialTestRequest = {
-    request: { baseURL: "={{$credentials.baseUrl.replace(/\\/$/, '')}}", url: "/v1/ping", method: "GET" },
+    request: {
+      baseURL:
+        "={{/^https:\\/\\/|^http:\\/\\/(localhost|127\\.0\\.0\\.1|\\[::1\\])(:\\d+)?(\\/|$)/.test($credentials.baseUrl.trim()) ? $credentials.baseUrl.trim().replace(/\\/+$/, '') : 'https://halto-url-must-start-with-https.invalid'}}",
+      url: "/v1/ping",
+      method: "GET",
+    },
   };
 }

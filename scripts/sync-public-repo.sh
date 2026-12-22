@@ -12,7 +12,9 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
 git clone --quiet "$REPO" "$WORK"
-find "$WORK" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+# The mirror's lockfile stays (ninth check): without it every sync resolved the newest in-range version of every
+# dependency, unreviewed, and released from that.
+find "$WORK" -mindepth 1 -maxdepth 1 ! -name .git ! -name package-lock.json -exec rm -rf {} +
 # The package's committed files, minus the guide that only makes sense inside Halto's repository.
 (cd "$HERE" && git ls-files -z . | tar --null -T - -cf -) | (cd "$WORK" && tar -xf -)
 rm -f "$WORK/PUBLISHING.md"
@@ -20,7 +22,9 @@ printf 'node_modules/\ndist/\n' > "$WORK/.gitignore"
 
 cd "$WORK"
 # npm ci in the workflow needs a lockfile; check that it builds, tests and lints the way the workflow will.
-npm install --no-audit --no-fund --loglevel=error
+# No install scripts here: a dependency's own code doesn't run on this computer while syncing.
+npm install --no-audit --no-fund --loglevel=error --ignore-scripts
+git diff --quiet -- package-lock.json 2>/dev/null || echo "package-lock.json changed: review the new dependency versions before pushing (git -C $WORK diff package-lock.json)."
 npm test
 npm run lint
 npm run build >/dev/null

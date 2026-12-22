@@ -1,0 +1,33 @@
+{
+  "node": "n8n-nodes-halto.haltoTrigger",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "AI",
+    "Development"
+  ],
+  "subcategories": {
+    "AI": [
+      "Root Nodes",
+      "Human in the Loop"
+    ]
+  },
+  "alias": [
+    "approval",
+    "approved",
+    "rejected",
+    "human in the loop"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://github.com/ivantrofimov16062011-cmyk/n8n-nodes-halto"
+      }
+    ],
+    "credentialDocumentation": [
+      {
+        "url": "https://github.com/ivantrofimov16062011-cmyk/n8n-nodes-halto#connect"
+      }
+    ]
+  }
+}

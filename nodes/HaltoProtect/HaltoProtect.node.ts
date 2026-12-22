@@ -33,6 +33,21 @@ export class HaltoProtect implements INodeType {
     credentials: [{ name: "haltoApi", required: true }],
     properties: [
       {
+        displayName: "Operation",
+        name: "operation",
+        type: "options",
+        noDataExpression: true,
+        default: "protect",
+        options: [
+          {
+            name: "Protect Text",
+            value: "protect",
+            action: "Protect text before an AI reads it",
+            description: "Replace personal and confidential data with placeholders and remove hidden instructions",
+          },
+        ],
+      },
+      {
         displayName: "Text the AI Will Read",
         name: "content",
         type: "string",
@@ -46,6 +61,7 @@ export class HaltoProtect implements INodeType {
         name: "type",
         type: "options",
         default: "email",
+        required: true,
         options: [
           { name: "Data From an App (CRM, Database…)", value: "api" },
           { name: "Document", value: "document" },

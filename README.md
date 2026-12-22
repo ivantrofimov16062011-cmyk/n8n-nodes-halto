@@ -24,10 +24,20 @@ In n8n: **Settings → Community nodes → Install**, enter `n8n-nodes-halto`, a
    (for example `https://www.halto.tech`) and the agent key. **Test** turns the agent green in Halto.
    The URL must start with `https://`; plain `http://` works only for a Halto on `localhost` / `127.0.0.1`.
 
+## Example: an AI Agent that answers support emails
+
+1. **Gmail Trigger**: a new email arrives.
+2. **Halto Protect** → *Protect Text*: Text = `{{ $json.text }}`, Type = *Email*, From = `{{ $json.from }}`.
+3. **AI Agent**: reads `{{ $json.halto.content }}` and writes a reply with an address placeholder in it.
+4. **Halto Check** → *Check Action*: Tool = `gmail`, Action = `send_email`, Parameters = the agent's draft.
+5. *Allowed* → **Gmail** → *Send*, with `{{ $json.halto.final_params.to }}` and `{{ $json.halto.final_params.body }}`.
+   *Needs approval* and *Blocked* → nothing, or a message to your team with `{{ $json.halto.reason }}`.
+
 ## Halto Check
 
 | Field | What to put there |
 |---|---|
+| Operation | *Check Action* |
 | Tool / Action | What the agent wants to do, e.g. `gmail` / `send_email`, `stripe` / `refund` |
 | Parameters (JSON) | The action's details: recipients, amount, text. Your rules are applied to these. |
 | What the Agent Read | The email, web page or form the agent read earlier, so Halto can catch hidden instructions |
@@ -64,4 +74,4 @@ An approval is used once: after `approved`, send the same Halto Check again and 
 ## Links
 
 - Halto: <https://www.halto.tech>
-- Source and issues: <https://github.com/ivantrofimov16062011-cmyk/halto>
+- Source and issues: <https://github.com/ivantrofimov16062011-cmyk/n8n-nodes-halto>

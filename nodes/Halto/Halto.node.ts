@@ -34,12 +34,28 @@ export class Halto implements INodeType {
     credentials: [{ name: "haltoApi", required: true }],
     properties: [
       {
+        displayName: "Operation",
+        name: "operation",
+        type: "options",
+        noDataExpression: true,
+        default: "check",
+        options: [
+          {
+            name: "Check Action",
+            value: "check",
+            action: "Check action before it runs",
+            description: "Ask Halto whether the agent may do this: the item leaves through Allowed, Needs approval or Blocked",
+          },
+        ],
+      },
+      {
         displayName: "Tool",
         name: "tool",
         type: "string",
         default: "gmail",
         required: true,
         description: "The system the agent wants to use, e.g. gmail, stripe, hubspot",
+        placeholder: "e.g. gmail",
       },
       {
         displayName: "Action",
@@ -48,6 +64,7 @@ export class Halto implements INodeType {
         default: "send_email",
         required: true,
         description: "What it wants to do, e.g. send_email, refund, delete_contact",
+        placeholder: "e.g. send_email",
       },
       {
         displayName: "Parameters (JSON)",
@@ -95,6 +112,7 @@ export class Halto implements INodeType {
         type: "number",
         typeOptions: { minValue: 0, maxValue: 60 },
         default: 0,
+        required: true,
         description:
           "0 = don't wait: items that need a human leave through Needs approval at once. More than 0 = keep this run open until someone approves (then Allowed) or rejects (then Blocked). For long waits use the Halto Trigger node instead.",
       },
